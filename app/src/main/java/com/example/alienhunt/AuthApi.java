@@ -11,9 +11,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Local development only. Android Emulator -> Windows host: 10.0.2.2. */
-public final class AuthApi {
-    private static final String BASE_URL = "http://127.0.0.1:3000";
+/** Azure-hosted AlienHunt authentication API over HTTPS. */public final class AuthApi {
+    private static final String BASE_URL = "https://68-221-130-225.sslip.io";
     private static final ExecutorService executor=Executors.newSingleThreadExecutor();
     private static final Handler main=new Handler(Looper.getMainLooper());
     private AuthApi(){}
