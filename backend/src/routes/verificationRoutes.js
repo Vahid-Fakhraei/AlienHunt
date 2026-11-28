@@ -9,10 +9,20 @@ const {sendTransactionalEmail}=require('../services/emailService');
 const {issueOtp,verifyOtpAndIssueGrant,consumeResetGrant}=require('../services/otpService');
 const {allowEmail}=require('../services/rateLimitService');
 
-function devOnly(req,res,next) {
-    if (process.env.NODE_ENV!=='development') return res.sendStatus(403);
+
+function authApiEnabled(req, res, next) {
+    const isDevelopment = process.env.NODE_ENV === 'development';
+
+    const explicitlyEnabled =
+        process.env.ALIENHUNT_ENABLE_AUTH_API === 'true';
+
+    if (!isDevelopment && !explicitlyEnabled) {
+        return res.sendStatus(403);
+    }
+
     next();
 }
+
 const validToken=value=>typeof value==='string' && /^[0-9a-f]{64}$/i.test(value);
 function page(t,lang,message) {
     return `<!doctype html><html lang="${lang}" dir="${t.direction}">
@@ -54,7 +64,7 @@ router.post('/verify-email',(req,res)=>{
 });
 
 // Development-only endpoint; returns a *private polling secret* separately from emailed token.
-router.post('/send-verification',devOnly,async(req,res)=>{
+router.post('/send-verification',authApiEnabled,async(req,res)=>{
     let email;
     try {email=normalizeEmail(req.body?.email);} catch {return res.status(400).json({success:false,message:'Invalid email'});}
     const language=resolveLanguage(req.body?.language);
@@ -73,13 +83,13 @@ router.post('/send-verification',devOnly,async(req,res)=>{
         return res.status(503).json({success:false,message:'Could not send email'});
     }
 });
-router.post('/verification-status',devOnly,(req,res)=>{
+router.post('/verification-status',authApiEnabled,(req,res)=>{
     const status=getVerificationStatus(req.body?.requestId,req.body?.clientSecret);
     res.set('Cache-Control','no-store');
     return res.json({status});
 });
 
-router.post('/reset/request',devOnly,async(req,res)=>{
+router.post('/reset/request',authApiEnabled,async(req,res)=>{
     let email;
     try {email=normalizeEmail(req.body?.email);}catch{return res.status(400).json({success:false,message:'Invalid email'});}
     const requestIdPlaceholder=require('node:crypto').randomUUID();
@@ -98,14 +108,14 @@ router.post('/reset/request',devOnly,async(req,res)=>{
         return res.status(503).json({success:false,message:'Could not send email'});
     }
 });
-router.post('/reset/verify',devOnly,(req,res)=>{
+router.post('/reset/verify',authApiEnabled,(req,res)=>{
     const result=verifyOtpAndIssueGrant(req.body?.requestId,req.body?.code);
     res.set('Cache-Control','no-store');
     if (!result) return res.status(400).json({success:false,message:'Invalid, expired or exhausted code'});
     // The grant is valid for 10 minutes and may be used exactly once.
     return res.json({success:true,resetGrant:result.resetGrant});
 });
-router.post('/reset/consume',devOnly,(req,res)=>{
+router.post('/reset/consume',authApiEnabled,(req,res)=>{
     const email=consumeResetGrant(req.body?.resetGrant);
     res.set('Cache-Control','no-store');
     if (!email) return res.status(400).json({success:false,message:'Invalid or expired reset grant'});

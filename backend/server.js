@@ -1,5 +1,6 @@
 const express = require('express');
 const app = express();
+app.set('trust proxy', 'loopback');
 const routes = require('./src/routes/verificationRoutes');
 app.disable('x-powered-by');
 app.use(express.json({limit:'12kb'}));
