@@ -3,6 +3,12 @@
 
 An educational mobile game prototype in which a human player investigates a space station, interviews computer-controlled characters, collects testimony and votes to identify a hidden alien. This cloud-connected edition combines native Android gameplay with an independently deployed email verification and password recovery backend.
 
+## Version and development status
+
+This repository documents the initial educational version of AlienHunt, built with local and backend SQLite databases and deployed on a Microsoft Azure virtual machine for cloud-based email verification and password recovery.
+
+A more advanced version based on **Firebase is currently under development**, with the aim of evolving toward a more professional cloud-connected architecture. Firebase functionality is not part of the current SQLite/Azure version.
+
 ## Academic context
 
 AlienHunt is a collaborative academic project developed as part of the Higher Vocational Training Programme in Multiplatform Application Development (DAM) at MEDAC, during the 2026–2027 academic year, for the module **Programación multimedia y dispositivos móviles** (Multimedia Programming and Mobile Devices).
@@ -122,6 +128,6 @@ A physical-device demonstration confirmed the HTTPS health endpoint, gameplay an
 - [Notas de desarrollo — Español](DEVELOPMENT_ES.md)
 
 ## Scope and next steps
-This is an educational single-player prototype with NPC opponents. Multiple phones may run independent games; shared online matches, cloud account synchronization and central profiles are not implemented. Firebase integration is a possible future development path, not part of this release.
+This is an educational single-player prototype with NPC opponents. Multiple phones may run independent games; shared online matches, cloud account synchronization and central profiles are not implemented. A more advanced Firebase-based version is currently under development and is not part of this release.
 
 The project uses Alien/Predator-themed artwork. It is an educational, unofficial prototype; third-party artwork and branding remain subject to their respective rights. Review asset permissions before distributing publicly.
