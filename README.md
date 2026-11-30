@@ -9,6 +9,23 @@ AlienHunt is a collaborative academic project developed as part of the Higher Vo
 
 The game is a team project. The portfolio highlights below describe the capabilities of the project as a whole, rather than attributing all development to a single contributor.
 
+## My Individual Contributions
+
+Within this collaborative project, I was responsible for the following areas:
+
+- Design and implementation of the Android and backend SQLite databases, including their schemas and account/verification data management.
+- Android user registration, login and local account management.
+- Password hashing and authentication security.
+- Email verification and OTP-based password recovery.
+- REST API development using Node.js and Express.
+- Integration of the Android application with the cloud backend over HTTPS.
+- Microsoft Azure virtual machine configuration and backend deployment.
+- Nginx reverse proxy, TLS certificates and systemd service configuration.
+- APK generation and testing on physical Android devices.
+- Technical documentation and GitHub repository management.
+
+The gameplay and other team-developed features are presented as collective project achievements.
+
 ## Portfolio highlights
 - Native Android development with Java, XML layouts, custom map rendering and Gradle.
 - Rule-based NPC simulation, movement, visibility, witness histories, emergency meetings and voting.
