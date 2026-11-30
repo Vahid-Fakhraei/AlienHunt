@@ -1,0 +1,83 @@
+# AlienHunt
+### Android social deduction game | Java · SQLite · Node.js · Azure
+
+An educational mobile game prototype in which a human player investigates a space station, interviews computer-controlled characters, collects testimony and votes to identify a hidden alien. This cloud-connected edition combines native Android gameplay with an independently deployed email verification and password recovery backend.
+
+## Portfolio highlights
+- Native Android development with Java, XML layouts, custom map rendering and Gradle.
+- Rule-based NPC simulation, movement, visibility, witness histories, emergency meetings and voting.
+- Device-local SQLite account storage and password hashing.
+- Asynchronous HTTPS REST integration with Node.js and Express.
+- Azure Linux VM deployment using Nginx, Let's Encrypt TLS and systemd.
+- Transactional email via Brevo, expiring verification tokens, one-time password recovery and request throttling.
+- Physical Android device testing and standalone APK generation.
+
+## System architecture
+
+```mermaid
+flowchart TB
+  subgraph Android["Android device"]
+    UI["Activities and XML UI"]
+    GAME["Game engine: JuegoEstacion"]
+    MAP["Map and NPC simulation"]
+    LOCAL[("SQLite: usuarios.db")]
+    PROFILE["SharedPreferences: profile"]
+    API["AuthApi: background HTTP"]
+    UI --> GAME --> MAP
+    UI --> LOCAL
+    UI --> PROFILE
+    UI --> API
+  end
+  subgraph Azure["Azure VM — Ubuntu 24.04"]
+    NGINX["Nginx reverse proxy / TLS"]
+    NODE["Express REST API / systemd"]
+    DB[("SQLite: verification.db")]
+    NGINX --> NODE --> DB
+  end
+  API -->|HTTPS| NGINX
+  NODE -->|Transactional email| BREVO["Brevo"]
+  BREVO --> MAIL["User mailbox"]
+  MAIL -->|Confirmation link| NGINX
+```
+
+The server manages email ownership verification and recovery grants, **not** centralized user credentials or multiplayer game state.
+
+## Gameplay scenario
+1. Register with a real email address and confirm ownership using the emailed link.
+2. Log in, accept the terms and select a local player profile.
+3. Enter the station: one human and nine NPCs, including one hidden alien.
+4. Navigate rooms, observe nearby characters and question witnesses.
+5. Review the notebook, report discoveries or call an emergency meeting.
+6. Compare testimonies and vote to identify the alien.
+7. Start a new independent game when finished.
+
+## Technical stack
+
+| Layer | Technology |
+|---|---|
+| Mobile | Android SDK, Java 11 source compatibility, XML, AndroidX, Material |
+| Build | Gradle, Android Studio; minimum API 24 |
+| Local persistence | Android SQLite, SharedPreferences |
+| Networking | HttpURLConnection, ExecutorService, main-thread callbacks, JSON |
+| Backend | Node.js, Express 5, built-in node:sqlite |
+| Infrastructure | Azure VM, Ubuntu, Nginx, systemd, HTTPS |
+| Email | Brevo transactional API |
+| Version control | Git and GitHub |
+
+## Authentication and security
+Registration stores a pending account locally. The backend sends a 24-hour verification link; an explicit POST confirms ownership. The app checks verification with a request ID and private polling secret. Password recovery uses a six-digit OTP valid for five minutes, at most five attempts, and a single-use ten-minute reset grant. The password is updated on the device, not sent to the backend. Tokens are hashed, OTPs use keyed HMAC, and email requests are rate limited. These are prototype safeguards, not a production security certification.
+
+## Installation and testing
+Open the Android project in Android Studio, sync Gradle and generate a debug APK using **Build → Generate App Bundles or APKs → Generate APKs**. Install the APK on an Android device. The Azure backend must be reachable for email verification and recovery. Use a fresh email registration on the device; accounts are not synchronized across phones.
+
+A physical-device demonstration confirmed the HTTPS health endpoint, gameplay and password recovery UI; the supplied screenshots document the observed flow. No automated test coverage or load-test results are claimed.
+
+## Documentation
+- [Architecture and API](docs/ARCHITECTURE.md)
+- [Visual walkthrough](docs/SHOWCASE.md)
+- [Persian development notes (historical)](README_FA.md)
+
+## Scope and next steps
+This is an educational single-player prototype with NPC opponents. Multiple phones may run independent games; shared online matches, cloud account synchronization and central profiles are not implemented. Firebase integration is a possible future development path, not part of this release.
+
+The project uses Alien/Predator-themed artwork. It is an educational, unofficial prototype; third-party artwork and branding remain subject to their respective rights. Review asset permissions before distributing publicly.
