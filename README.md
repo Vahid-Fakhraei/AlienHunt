@@ -3,11 +3,13 @@
 
 An educational mobile game prototype in which a human player investigates a space station, interviews computer-controlled characters, collects testimony and votes to identify a hidden alien. This cloud-connected edition combines native Android gameplay with an independently deployed email verification and password recovery backend.
 
-## Version and development status
+## Version and Development Status
 
-This repository documents the initial educational version of AlienHunt, built with local and backend SQLite databases and deployed on a Microsoft Azure virtual machine for cloud-based email verification and password recovery.
+This repository documents the initial educational version of AlienHunt, which uses local and backend SQLite databases and a Microsoft Azure virtual machine for cloud-based email verification and password recovery. This version includes a subset of the planned gameplay features.
 
-A more advanced version based on **Firebase is currently under development**, with the aim of evolving toward a more professional cloud-connected architecture. Firebase functionality is not part of the current SQLite/Azure version.
+A more advanced version based on Firebase is currently under development, aiming to deliver full gameplay functionality, greater configuration flexibility, and a more professional cloud-connected architecture.
+
+Firebase-based functionality is not part of the current SQLite/Azure version.
 
 ## Academic context
 
