@@ -95,8 +95,8 @@ A physical-device demonstration confirmed the HTTPS health endpoint, gameplay an
 ## Documentation
 - [Architecture and API](docs/ARCHITECTURE.md)
 - [Visual walkthrough](docs/SHOWCASE.md)
-- [Development notes — English](README_EN.md)
-- [Notas de desarrollo — Español](README_ES.md)
+- [Development notes — English](DEVELOPMENT_EN.md)
+- [Notas de desarrollo — Español](DEVELOPMENT_ES.md)
 
 ## Scope and next steps
 This is an educational single-player prototype with NPC opponents. Multiple phones may run independent games; shared online matches, cloud account synchronization and central profiles are not implemented. Firebase integration is a possible future development path, not part of this release.
