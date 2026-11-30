@@ -12,6 +12,26 @@ An educational mobile game prototype in which a human player investigates a spac
 - Transactional email via Brevo, expiring verification tokens, one-time password recovery and request throttling.
 - Physical Android device testing and standalone APK generation.
 
+## Application screenshots
+
+Real screenshots captured on a physical Android device; personal information has been redacted.
+
+| Login | Registration |
+| :---: | :---: |
+| <img src="docs/screenshots/02-login.webp" width="240" alt="Login screen"> | <img src="docs/screenshots/03-registration.webp" width="240" alt="Registration screen"> |
+
+**Interactive station map**
+
+<img src="docs/screenshots/08-station-map.webp" width="720" alt="Station map and gameplay">
+
+**Emergency meeting and voting**
+
+<img src="docs/screenshots/13-emergency-meeting.webp" width="720" alt="Emergency meeting">
+
+<img src="docs/screenshots/16-voting-result.webp" width="720" alt="Voting results">
+
+[Explore the complete 21-screen visual walkthrough →](docs/SHOWCASE.md)
+
 ## System architecture
 
 ```mermaid
