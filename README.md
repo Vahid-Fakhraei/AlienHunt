@@ -3,6 +3,12 @@
 
 An educational mobile game prototype in which a human player investigates a space station, interviews computer-controlled characters, collects testimony and votes to identify a hidden alien. This cloud-connected edition combines native Android gameplay with an independently deployed email verification and password recovery backend.
 
+## Academic context
+
+AlienHunt is a collaborative academic project developed as part of the Higher Vocational Training Programme in Multiplatform Application Development (DAM) at MEDAC, during the 2026–2027 academic year, for the module **Programación multimedia y dispositivos móviles** (Multimedia Programming and Mobile Devices).
+
+The game is a team project. The portfolio highlights below describe the capabilities of the project as a whole, rather than attributing all development to a single contributor.
+
 ## Portfolio highlights
 - Native Android development with Java, XML layouts, custom map rendering and Gradle.
 - Rule-based NPC simulation, movement, visibility, witness histories, emergency meetings and voting.
